@@ -1,15 +1,15 @@
 
 server:
-  port: 9001
+  port: 9004
   shutdown: graceful
 
 spring:
   application:
-    name: donation-service
+    name: notification-service
   lifecycle:
     timeout-per-shutdown-phase: 15s
   datasource:
-    url: jdbc:postgresql://localhost:5432/donation
+    url: jdbc:postgresql://localhost:5432/notification
     username: user
     password: password
   rabbitmq:
@@ -21,11 +21,13 @@ spring:
     problemdetails:
       enabled: true
   cloud:
+    function:
+      definition: notificationRequested
     stream:
-      output-bindings: offerClaimed
       bindings:
-        offerClaimed-out-0:
-          destination: offer-claimed
+        notificationRequested-in-0:
+          destination: notification-requested
+          group: notification-service
   security:
     oauth2:
       resourceserver:

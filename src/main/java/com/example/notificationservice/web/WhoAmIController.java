@@ -1,5 +1,5 @@
 
-package com.example.donationservice.web;
+package com.example.notificationservice.web;
 
 import java.util.Map;
 

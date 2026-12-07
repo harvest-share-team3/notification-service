@@ -1,2 +1,2 @@
-# donation-service
-Food donation management and claiming
+# notification-service
+service for processing notifications
