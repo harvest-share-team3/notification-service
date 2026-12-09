@@ -5,6 +5,7 @@ import java.util.function.Consumer;
 
 import com.example.notificationservice.event.NotificationRequested;
 import com.example.notificationservice.repository.NotificationRepository;
+import com.example.notificationservice.delivery.NotificationDeliveryService;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,7 +20,8 @@ public class NotificationConsumers {
 
     @Bean
     Consumer<NotificationRequested> notificationRequested(
-            NotificationRepository repository) {
+            NotificationRepository repository,
+            NotificationDeliveryService deliveryService) {
 
         return event -> {
             if (!repository.saveIfNew(event)) {
@@ -34,6 +36,19 @@ public class NotificationConsumers {
                     event.type(),
                     event.message()
             );
+
+            try {
+                boolean delivered =
+                        deliveryService.deliverPending(event.eventId());
+
+                if (delivered) {
+                    log.info("Notification {} sent successfully",
+                            event.eventId());
+                }
+            } catch (Exception e) {
+                log.error("Email delivery failed for notification {}",
+                        event.eventId(), e);
+            }
         };
     }
 }
