@@ -33,6 +33,18 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: http://keycloak:8080/realms/HarvestShare
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
 
 management:
   endpoints:
@@ -43,3 +55,9 @@ management:
     health:
       probes:
         enabled: true
+app:
+  keycloak:
+    base-url: ${KEYCLOAK_BASE_URL:http://keycloak:8080}
+    realm: HarvestShare
+    client-id: notification-service
+    client-secret: ${KEYCLOAK_CLIENT_SECRET}
