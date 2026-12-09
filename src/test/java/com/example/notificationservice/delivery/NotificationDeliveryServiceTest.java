@@ -11,7 +11,10 @@ import com.example.notificationservice.repository.NotificationRepository;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
+import org.junit.jupiter.api.Tag;
+
 @SpringBootTest
+@Tag("local-integration")
 class NotificationDeliveryServiceTest {
 
     @Autowired

@@ -60,4 +60,4 @@ app:
     base-url: ${KEYCLOAK_BASE_URL:http://keycloak:8080}
     realm: HarvestShare
     client-id: notification-service
-    client-secret: ${KEYCLOAK_CLIENT_SECRET}
+    client-secret: ${KEYCLOAK_CLIENT_SECRET:}

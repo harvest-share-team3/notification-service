@@ -7,7 +7,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import org.junit.jupiter.api.Tag;
+
 @SpringBootTest
+@Tag("local-integration")
 class KeycloakUserLookupTest {
 
     @Autowired
