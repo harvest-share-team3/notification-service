@@ -1,9 +1,11 @@
 
 package com.example.notificationservice.identity;
 
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
@@ -27,20 +29,20 @@ public class KeycloakUserLookup {
         this.tokenService = tokenService;
     }
 
-    public String findEmail(String userId) {
+    public String findEmail(String username) {
         String accessToken = tokenService.getAccessToken();
 
-        Map<?, ?> user = restClient.get()
-                .uri("/admin/realms/{realm}/users/{id}", realm, userId)
+        List<Map<?, ?>> users = restClient.get()
+                .uri("/admin/realms/{realm}/users?username={username}&exact=true", realm, username)
                 .headers(headers -> headers.setBearerAuth(accessToken))
                 .retrieve()
-                .body(Map.class);
+                .body(new ParameterizedTypeReference<>() {});
 
-        if (user == null || user.get("email") == null) {
+        if (users == null || users.isEmpty() || users.get(0).get("email") == null) {
             throw new IllegalStateException(
-                    "Email not found for user: " + userId);
+                    "Email not found for user: " + username);
         }
 
-        return user.get("email").toString();
+        return users.get(0).get("email").toString();
     }
 }
