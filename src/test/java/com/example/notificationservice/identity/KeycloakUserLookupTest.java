@@ -18,9 +18,7 @@ class KeycloakUserLookupTest {
 
     @Test
     void shouldFindVeraEmail() {
-        String veraUserId = "dd1aeb27-76b1-4d14-a3a2-a3442b337e3a";
-
-        String email = userLookup.findEmail(veraUserId);
+        String email = userLookup.findEmail("vera");
 
         assertEquals("vera@example.org", email);
     }
